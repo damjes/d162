@@ -7,8 +7,8 @@ opcje(4, rd_const, [0, 0, dst, src], [rd_const]).
 opcje(6, cin, [0, 1, msb, 0], []).
 opcje(8, s, [ta, ts, ts_ror, ts_swo], []).
 opcje(10, f, [
-	s,
-	d,
+	d_minus_1,
+	s_plus_0,
 	d_plus_s,
 	d_minus_s,
 	rol,
