@@ -1,0 +1,1 @@
+:- [obraz, digital_hex].

@@ -1,0 +1,71 @@
+# D162
+
+D162 to projekt 16-bitowego procesora autorstwa **wiel. Damjesa**, udostępniony na wolnej licencji [DamjesaP 2.1](LICENSE.md).
+
+> **D162 to PDP-11 odchudzony zgodnie z filozofią MSP430, wyposażony w mechanizm sterowania Novy i przystosowany do implementacji Forthu oraz budowy z TTL-i.**
+
+[Dokumentacja tymczasowa (PDF)](roboczy.pdf) · [Schemat procesora (SVG)](koncepcyjny.svg) · [Model w Digital](koncepcyjny.dig) · [Opis generatora mikrokodu](ukod/ukod.md)
+
+> [!WARNING]
+> Prace nad procesorem trwają. Implementacja jest jeszcze niekompletna.
+
+## Założenia
+
+Celem projektu jest samodzielne opracowanie procesora od zestawu rozkazów po fizyczną realizację. Projekt służy też nauce i eksperymentom z architekturą komputerów.
+
+D162 ma być wygodny do programowania zarówno w asemblerze, jak i **bezpośrednio w kodzie maszynowym**. Przy niewielkiej liczbie rozkazów ma pozwalać na zwięzły zapis nietrywialnych algorytmów. Głównym wyzwaniem jest zachowanie swobody doboru operandów przy konstrukcji na tyle prostej, by można ją było zrealizować z dyskretnych układów logicznych i pamięci ROM lub w układach programowalnych.
+
+## Architektura zestawu rozkazów (ISA)
+
+Pamięć jest adresowana słowami 16-bitowymi. Programista ma do dyspozycji osiem rejestrów ogólnego przeznaczenia. **R0** pełni funkcję licznika programu (PC), a **R7** umownie może służyć jako wskaźnik stosu (SP).
+
+Podstawowe słowo rozkazu dwuoperandowego ma format **4 + 6 + 6 bitów**.
+
+| Bity 15–12 | Bity 11–6 | Bity 5–0 |
+| :---: | :---: | :---: |
+| Kod operacji | Źródło | Cel |
+| 4 bity | 3 bity trybu + 3 bity numeru | 3 bity trybu + 3 bity numeru |
+
+Oba operandy korzystają z tego samego zestawu trybów adresowania. Dzięki tej ortogonalności rozkaz może działać bezpośrednio na dwóch operandach w pamięci. Przykładowo `mov [r1], [r2++]` kopiuje słowo spod adresu w R1 pod adres w R2, po czym zwiększa R2 o jeden.
+
+### Od asemblera do kodu maszynowego
+
+W zapisie ósemkowym każde pole rozkazu zajmuje dwie cyfry. W polu operandu pierwsza cyfra oznacza tryb adresowania, a druga wybiera rejestr lub stałą. Ułatwia to ręczne składanie i odczytywanie rozkazów.
+
+| Rozkaz wirtualny | Rozwinięcie przez asembler | Kod ósemkowy |
+| --- | --- | --- |
+| `inc [r2]` | `add #1, [r2]` | `01·71·12` |
+
+W tym przykładzie `01` oznacza dodawanie, `71` wybiera jedynkę ze sprzętowego generatora ośmiu stałych, a `12` wskazuje komórkę pamięci adresowaną przez R2. Cała operacja zajmuje jedno słowo. Inne wartości natychmiastowe i przesunięcia mogą wymagać dodatkowego słowa dla każdego operandu.
+
+Asembler podobnie realizuje m.in. `push`, `pop`, `jmp` i `ret`. Każdy z tych rozkazów wirtualnych rozwija się do jednego rozkazu `mov` z odpowiednio dobranymi operandami.
+
+### Sterowanie przebiegiem programu
+
+D162 nie ma architektonicznego rejestru flag. Rozkazy warunkowe sprawdzają warunek i mogą pominąć cały następny rozkaz wraz z jego dodatkowymi słowami.
+
+```asm
+    skeq r1, r2     ; jeśli R1 = R2, pomiń skok
+    jmp #rozne      ; przejdź do etykiety rozne, gdy R1 ≠ R2
+```
+
+Inspiracjami dla ISA były **PDP-11** (format rozkazu i adresowanie operandów), **MSP430** (generator stałych i rozkazy wirtualne) oraz **PDP-8** (warunkowe pomijanie rozkazów).
+
+## Mikroarchitektura
+
+Punktem odniesienia dla konstrukcji sprzętowej była prostota **SAP-1**. W [modelu D162](koncepcyjny.dig) wspólna magistrala danych łączy m.in. blok rejestrów, jednostkę arytmetyczno-logiczną, generator stałych i pamięć. Rejestry pomocnicze TA, TS i TD przechowują adres oraz wartości operandów w trakcie wykonywania rozkazu.
+
+Sterowanie mikroprogramowane podzielono między dwie pamięci ROM. **Control** wystawia sygnały sterujące w bieżącym stanie. **Nextstate** wyznacza kolejny stan i wybiera pole rozkazu, które będzie w nim analizowane.
+
+## Narzędzia projektowe
+
+| Plik | Zastosowanie |
+| --- | --- |
+| [koncepcyjny.dig](koncepcyjny.dig) | Model procesora do otwarcia w symulatorze Digital. |
+| [asm/d162.asm](asm/d162.asm) | Definicja zestawu rozkazów dla customasm oraz przykłady testujące kodowanie. |
+| [asm/hex2oct.awk](asm/hex2oct.awk) | Konwersja listingu szesnastkowego na zapis ósemkowy z podziałem na pola. |
+| [ukod/](ukod/ukod.md) | Generator mikrokodu w SWI-Prologu. Sprawdza jednoznaczność reguł i tworzy obrazy obu pamięci ROM dla Digital. |
+
+## Licencja
+
+[DamjesaP 2.1](LICENSE.md) · [Polskie tłumaczenie](LICENSE.pl.md)
