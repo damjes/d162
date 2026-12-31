@@ -62,9 +62,18 @@ Sterowanie mikroprogramowane podzielono między dwie pamięci ROM. **Control** w
 | Plik | Zastosowanie |
 | --- | --- |
 | [koncepcyjny.dig](koncepcyjny.dig) | Model procesora do otwarcia w symulatorze [Digital](https://github.com/hneemann/Digital). |
-| [asm/d162.asm](asm/d162.asm) | Definicja zestawu rozkazów dla [customasm](https://github.com/hlorenzi/customasm) oraz przykłady testujące kodowanie. |
-| [asm/hex2oct.awk](asm/hex2oct.awk) | Konwersja listingu szesnastkowego na zapis ósemkowy z podziałem na pola. |
+| [asm/lib.asm](asm/lib.asm) | Definicja zestawu rozkazów dla [customasm](https://github.com/hlorenzi/customasm). |
+| [asm/common.mk](asm/common.mk) | Wspólne reguły budowania programów dla D162. |
+| [asm/awk/hex2digital.awk](asm/awk/hex2digital.awk) | Konwersja kodu maszynowego do formatu `v2.0 raw` dla Digital. |
+| [asm/awk/hex2oct.awk](asm/awk/hex2oct.awk) | Konwersja listingu szesnastkowego na zapis ósemkowy z podziałem na pola. |
+| [asm/awk/dziel.awk](asm/awk/dziel.awk) | Podział listingu według plików źródłowych. |
 | [ukod/](ukod/ukod.md) | Generator mikrokodu w SWI-Prologu. Sprawdza jednoznaczność reguł i tworzy obrazy obu pamięci ROM dla Digital. |
+
+### Asemblacja programów
+
+[Jak założyć projekt](asm/README.md) · [Szablon projektu](asm/_templatka/) · [Test kodowania rozkazów](asm/testAsemblera/main.asm)
+
+Z głównego katalogu repozytorium uruchom `make -C asm/testAsemblera`. W katalogu `asm/testAsemblera/` powstaną obraz pamięci `test.hex` dla Digital i zbiorczy listing ósemkowy `test.lst`. Aby wygenerować również mapę adresów i osobny listing dla każdego pliku źródłowego, użyj `make -C asm/testAsemblera all`.
 
 ## Licencja
 

@@ -1,23 +1,19 @@
 #!/usr/bin/gawk -f
-# hex2oct.awk — konwertuje tabelę "outp | addr | data (base 16)" na
-# format ósemkowy grupowany po 2 cyfry, oddzielony kropką środkową (·).
+# Zamienia adresy logiczne i słowa listingu customasm na zapis ósemkowy.
+# Kolumna outp zachowuje adres fizyczny i przesunięcie bitowe z addrspan.
+# Przykład dla D162 (domyślnie 16 bitów na słowo)
+#   2:0 | 1 | ffff ; hlt
+#   2:0 | 00·00·01 | 17·77·77 ; hlt
 #
-# Użycie:
-#   ./hex2oct.awk < wejscie.txt
-#   ./hex2oct.awk -v bits=8 < wejscie.txt
-#
-# Wejście (linie danych), np.:
-#   0:0 | 0 | 6000 ; add r0, r0, r0
-#
-# Wyjście:
-#   outp | address  | data (base 8)
-#
-#    0:0 | 00·00·00 | 06·00·00 ; add r0, r0, r0
+# gawk -f hex2oct.awk < program.annotated
+# gawk -v bits=8 -f hex2oct.awk < program.annotated
 
 BEGIN {
 	FS = "|"
 	if (bits == "") bits = 16
 
+	# Cyfra ósemkowa mieści trzy bity. Dopełniamy zapis do pełnych par,
+	# aby dla D162 odpowiadały polom kodu operacji, źródła i celu.
 	digits = int((bits + 2) / 3)  # ceil(bits/3)
 	if (digits % 2 == 1) digits++ # zaokrąglenie w górę do parzystej
 
@@ -32,6 +28,8 @@ function trim(s) {
 	return s
 }
 
+# Przedrostek 0x wymusza podstawę 16 także dla liczb złożonych z samych
+# cyfr dziesiętnych. Dla D162 format %06o daje sześć cyfr przed podziałem.
 function hex_to_oct_grouped(hexstr, val, octstr, grouped, i) {
 	val = strtonum("0x" trim(hexstr))
 	octstr = sprintf("%0" digits "o", val)
@@ -54,14 +52,17 @@ function hex_words_to_oct(field, words, i, nw, result) {
 {
 	line = trim($0)
 	if (line == "" || line !~ /\|/) next
-	if (tolower(line) ~ /outp/) next
+	if (tolower(line) ~ /^outp[[:space:]]*\|/) next
 
 	n = split(line, f, "|")
 	if (n < 3) next
 
+	# Tylko dwie pierwsze kreski rozdzielają kolumny. Kolejne mogą
+	# należeć do tekstu źródłowego, np. wyrażenia z operatorem OR.
 	rest = f[3]
 	for (i = 4; i <= n; i++) rest = rest "|" f[i]
 
+	# Pierwszy średnik oddziela słowa maszynowe od tekstu źródłowego.
 	semi_pos = index(rest, ";")
 	comment = ""
 	if (semi_pos > 0) {
@@ -71,6 +72,9 @@ function hex_words_to_oct(field, words, i, nw, result) {
 		data_field = rest
 	}
 
+	# Zachowujemy także etykiety z pustym polem danych. Każdy wpis musi
+	# mieć odpowiednik w mapie używanej przez dziel.awk. Buforujemy wiersze,
+	# żeby przed wydrukiem poznać maksymalną szerokość każdej kolumny.
 	rows++
 	r_outp[rows] = trim(f[1])
 	r_addr[rows] = hex_words_to_oct(f[2])
@@ -88,6 +92,7 @@ END {
 		exit 1
 	}
 
+	# dziel.awk oczekuje dwóch wierszy wstępu: nazw kolumn i pustej linii.
 	printf "%-" outp_w "s | %-" addr_w "s | data (base 8)\n", "outp", "address"
 	print ""
 
