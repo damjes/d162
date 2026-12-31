@@ -1,4 +1,4 @@
-sciezka_wyjscia("gen").
+sciezka_wyjscia("out").
 format_wyjscia(digital_hex).
 
 szerokosc_stanu(5).

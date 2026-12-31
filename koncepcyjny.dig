@@ -808,7 +808,7 @@
         </entry>
         <entry>
           <string>lastDataFile</string>
-          <file>/home/damjes/Nextcloud/moje kompy/projekty nieukończone/D162v5/ukod/gen/nextstate.hex</file>
+          <file>/home/damjes/Nextcloud/moje kompy/projekty nieukończone/D162v5/ukod/out/nextstate.hex</file>
         </entry>
         <entry>
           <string>autoReload</string>
@@ -834,7 +834,7 @@
         </entry>
         <entry>
           <string>lastDataFile</string>
-          <file>/home/damjes/Nextcloud/moje kompy/projekty nieukończone/D162v5/ukod/gen/control.hex</file>
+          <file>/home/damjes/Nextcloud/moje kompy/projekty nieukończone/D162v5/ukod/out/control.hex</file>
         </entry>
         <entry>
           <string>autoReload</string>
