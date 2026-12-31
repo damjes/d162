@@ -62,7 +62,7 @@ Sterowanie mikroprogramowane podzielono między dwie pamięci ROM. **Control** w
 | Plik | Zastosowanie |
 | --- | --- |
 | [koncepcyjny.dig](koncepcyjny.dig) | Model procesora do otwarcia w symulatorze [Digital](https://github.com/hneemann/Digital). |
-| [asm/d162.asm](asm/d162.asm) | Definicja zestawu rozkazów dla customasm oraz przykłady testujące kodowanie. |
+| [asm/d162.asm](asm/d162.asm) | Definicja zestawu rozkazów dla [customasm](https://github.com/hlorenzi/customasm) oraz przykłady testujące kodowanie. |
 | [asm/hex2oct.awk](asm/hex2oct.awk) | Konwersja listingu szesnastkowego na zapis ósemkowy z podziałem na pola. |
 | [ukod/](ukod/ukod.md) | Generator mikrokodu w SWI-Prologu. Sprawdza jednoznaczność reguł i tworzy obrazy obu pamięci ROM dla Digital. |
 
