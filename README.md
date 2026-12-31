@@ -75,6 +75,19 @@ Sterowanie mikroprogramowane podzielono między dwie pamięci ROM. **Control** w
 
 Z głównego katalogu repozytorium uruchom `make -C asm/testAsemblera`. W katalogu `asm/testAsemblera/` powstaną obraz pamięci `test.hex` dla Digital i zbiorczy listing ósemkowy `test.lst`. Aby wygenerować również mapę adresów i osobny listing dla każdego pliku źródłowego, użyj `make -C asm/testAsemblera all`.
 
+## Wykorzystywane oprogramowanie zewnętrzne
+
+| Program | Zastosowanie w D162 |
+| --- | --- |
+| [Digital](https://github.com/hneemann/Digital) | Projektowanie i symulacja [układu procesora](koncepcyjny.dig). |
+| [draw.io Desktop](https://github.com/jgraph/drawio-desktop) | Edycja [diagramów projektu](d162.drawio). |
+| [SWI-Prolog](https://www.swi-prolog.org/) (`swipl`) | Wykonywanie generatora mikrokodu i tworzenie obrazów pamięci sterujących. |
+| [customasm](https://github.com/hlorenzi/customasm) | Asemblacja programów według definicji D162, generowanie listingu i mapy adresów. |
+| [GNU Make](https://www.gnu.org/software/make/) | Budowanie programów i śledzenie zależności między źródłami a plikami wynikowymi. |
+| [GNU Awk](https://www.gnu.org/software/gawk/) (`gawk`) | Formatowanie obrazów pamięci dla Digital, konwersja listingów na zapis ósemkowy i podział według plików źródłowych. |
+| `sh` | Uruchamianie generatora mikrokodu przez [gen.sh](ukod/gen.sh). Wykonywanie reguł z [Makefile dla asemblera](asm/common.mk) wymaga powłoki [Zsh](https://www.zsh.org/) lub [Bash](https://www.gnu.org/software/bash/). |
+| [GNU Coreutils](https://www.gnu.org/software/coreutils/) | Drobne programy pomocnicze używane w skryptach i przy budowaniu projektu. |
+
 ## Licencja
 
 [DamjesaP 2.1](LICENSE.md) · [Polskie tłumaczenie](LICENSE.pl.md)
