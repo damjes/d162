@@ -795,16 +795,24 @@
       <elementName>ROM</elementName>
       <elementAttributes>
         <entry>
-          <string>Label</string>
-          <string>Nextstate</string>
-        </entry>
-        <entry>
           <string>AddrBits</string>
           <int>12</int>
         </entry>
         <entry>
+          <string>Label</string>
+          <string>Nextstate</string>
+        </entry>
+        <entry>
           <string>Bits</string>
           <int>7</int>
+        </entry>
+        <entry>
+          <string>lastDataFile</string>
+          <file>/home/damjes/Nextcloud/moje kompy/projekty nieukończone/D162v5/ukod/gen/nextstate.hex</file>
+        </entry>
+        <entry>
+          <string>autoReload</string>
+          <boolean>true</boolean>
         </entry>
       </elementAttributes>
       <pos x="760" y="660"/>
@@ -813,16 +821,24 @@
       <elementName>ROM</elementName>
       <elementAttributes>
         <entry>
-          <string>Label</string>
-          <string>Control</string>
-        </entry>
-        <entry>
           <string>AddrBits</string>
           <int>9</int>
         </entry>
         <entry>
+          <string>Label</string>
+          <string>Control</string>
+        </entry>
+        <entry>
           <string>Bits</string>
           <int>23</int>
+        </entry>
+        <entry>
+          <string>lastDataFile</string>
+          <file>/home/damjes/Nextcloud/moje kompy/projekty nieukończone/D162v5/ukod/gen/control.hex</file>
+        </entry>
+        <entry>
+          <string>autoReload</string>
+          <boolean>true</boolean>
         </entry>
       </elementAttributes>
       <pos x="1220" y="660"/>
@@ -831,12 +847,12 @@
       <elementName>Multiplexer</elementName>
       <elementAttributes>
         <entry>
-          <string>Bits</string>
-          <int>3</int>
-        </entry>
-        <entry>
           <string>Selector Bits</string>
           <int>2</int>
+        </entry>
+        <entry>
+          <string>Bits</string>
+          <int>3</int>
         </entry>
       </elementAttributes>
       <pos x="520" y="640"/>
@@ -1150,12 +1166,12 @@
       <elementName>Const</elementName>
       <elementAttributes>
         <entry>
-          <string>Value</string>
-          <long>0</long>
-        </entry>
-        <entry>
           <string>rotation</string>
           <rotation rotation="2"/>
+        </entry>
+        <entry>
+          <string>Value</string>
+          <long>0</long>
         </entry>
       </elementAttributes>
       <pos x="1600" y="320"/>
@@ -1178,16 +1194,16 @@
       <elementName>Reset</elementName>
       <elementAttributes>
         <entry>
+          <string>rotation</string>
+          <rotation rotation="2"/>
+        </entry>
+        <entry>
           <string>Label</string>
           <string>Reset</string>
         </entry>
         <entry>
           <string>invertOutput</string>
           <boolean>false</boolean>
-        </entry>
-        <entry>
-          <string>rotation</string>
-          <rotation rotation="2"/>
         </entry>
       </elementAttributes>
       <pos x="1240" y="780"/>
@@ -1201,12 +1217,12 @@
       <elementName>ROM</elementName>
       <elementAttributes>
         <entry>
-          <string>Label</string>
-          <string>ROM</string>
-        </entry>
-        <entry>
           <string>AddrBits</string>
           <int>15</int>
+        </entry>
+        <entry>
+          <string>Label</string>
+          <string>ROM</string>
         </entry>
         <entry>
           <string>Bits</string>
@@ -1219,12 +1235,12 @@
       <elementName>RAMSinglePort</elementName>
       <elementAttributes>
         <entry>
-          <string>Label</string>
-          <string>RAM</string>
-        </entry>
-        <entry>
           <string>AddrBits</string>
           <int>15</int>
+        </entry>
+        <entry>
+          <string>Label</string>
+          <string>RAM</string>
         </entry>
         <entry>
           <string>Bits</string>
@@ -1247,16 +1263,16 @@
       <elementName>Splitter</elementName>
       <elementAttributes>
         <entry>
+          <string>rotation</string>
+          <rotation rotation="3"/>
+        </entry>
+        <entry>
           <string>Input Splitting</string>
           <string>16</string>
         </entry>
         <entry>
           <string>Output Splitting</string>
           <string>15,1</string>
-        </entry>
-        <entry>
-          <string>rotation</string>
-          <rotation rotation="3"/>
         </entry>
       </elementAttributes>
       <pos x="1680" y="-100"/>
